@@ -19,6 +19,9 @@ class ClassifyLineTest(unittest.TestCase):
     def test_comment_line(self):
         self.assertEqual(classify_line('  # note\n', ('#',)), 'comment')
 
+    def test_shebang_is_comment(self):
+        self.assertEqual(classify_line('#!/usr/bin/env python\n', ('#',)), 'comment')
+
     def test_inline_comment_is_code(self):
         self.assertEqual(classify_line('value = 1  # note\n', ('#',)), 'code')
 
